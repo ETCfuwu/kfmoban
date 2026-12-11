@@ -1,0 +1,327 @@
+			<style type="text/css">
+  .box-g { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    width: 100%; 
+    height: 100%; 
+    background: #f3f4f6; 
+  }
+  .body { 
+    font-size: 13px; 
+    width: 100%; 
+    height: 100%; 
+    max-height: 100vh; 
+    max-height: 100dvh; 
+    display: flex; 
+    flex-flow: column; 
+    background: #ffffff; 
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .body .top { 
+    height: 5em; 
+    line-height: 2em; 
+    overflow: hidden; 
+    position: relative; 
+    background: linear-gradient(135deg, #40a9ff 0%, #1890ff 100%); 
+    color: #ffffff; 
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.25);
+  }
+  .body .top .left { 
+    position: absolute; 
+    top: 10px; 
+    left: 12px; 
+  }
+  /* 左上角固定ETC文字头像，44×44 */
+  .body .top .left .head { 
+    width: 44px; 
+    height: 44px; 
+    border-radius: 12px; 
+    background: linear-gradient(135deg, #40a9ff, #1890ff); 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: #ffffff; 
+    font-size: 16px; 
+    font-weight: 700; 
+    letter-spacing: 1px; 
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  .body .top .left2 { 
+    position: absolute; 
+    top: 10px; 
+    left: 64px; 
+  }
+  .body .top .left2 b { 
+    font-size: 1.35em; 
+    font-weight: 600;
+  }
+  .body .top .right { 
+    position: absolute; 
+    top: 12px; 
+    right: 0; 
+    padding-right: 1rem; 
+    text-align: right; 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  /* 右上角投诉按钮：实心红色，显眼 */
+  .complaint-btn {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1.5px solid #ff4d4f;
+    border-radius: 16px;
+    background: #ff4d4f;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.6;
+    box-shadow: 0 2px 6px rgba(255,77,79,0.4);
+  }
+  .complaint-btn:hover {
+    background: #d9363e;
+    border-color: #d9363e;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(255,77,79,0.5);
+  }
+  .body .main { 
+    flex:1; 
+    display: flex; 
+    overflow: hidden; 
+  }
+  .body .main .box_talk { 
+    height: 100%; 
+    width:100%; 
+    flex:1; 
+    display: flex; 
+    flex-flow: column; 
+    background-color: #f7f8fa;
+  }
+  .body .main .box_talk .box_messages { 
+    flex:1; 
+    overflow: hidden; 
+    position: relative; 
+    padding:8px 10px;
+  }
+  .body .main .box_talk .box_messages .typing { 
+    position: absolute; 
+    bottom: 8px; 
+    left: 60px; 
+    color:#666;
+    font-size:12px;
+  }
+  .body .main .box_talk .robots { 
+    text-align:right;
+    padding:2px 10px;
+    font-size:11px;
+    color:#888;
+  }
+  .quick-wrap{
+    padding:6px 10px;
+    background:#fff;
+    border-top:1px solid #e5e7eb;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .quick-btn{
+    padding:4px 10px;
+    display:inline-block;
+    background:#f0f7ff;
+    color:#1890ff;
+    border:1px solid #a9d4ff;
+    border-radius:6px;
+    font-size:12px;
+    cursor:pointer;
+    white-space:nowrap;
+    text-decoration:none;
+    transition:0.2s;
+  }
+  .quick-btn:hover{
+    background:#1890ff;
+    color:#fff;
+    border-color:#1890ff;
+  }
+  .body .main .box_talk .box_input { 
+    flex:none; 
+    border-top: solid 1px #e5e7eb; 
+    display: flex;
+    padding:8px 10px;
+    background:#fff;
+    gap:8px;
+  }
+  .body .main .box_talk .box_input .l { 
+    flex: 1; 
+  }
+  .body .main .box_talk .box_input .r { 
+    width:60px; 
+    text-align: center; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+  .body .main .box_talk .box_input .r .btnSend { 
+    display: block; 
+    width:52px; 
+    line-height: 38px; 
+    border-radius: 7px; 
+    background: linear-gradient(135deg,#40a9ff,#1890ff); 
+    color:#fff; 
+    font-size:13px; 
+    font-weight: 500; 
+    cursor: pointer;
+    border:none;
+    transition: all 0.22s ease;
+  }
+  .body .main .box_talk .box_input .r .btnSend:hover { 
+    background: #096dd9; 
+    box-shadow: 0 3px 10px rgba(24, 144, 255, 0.35); 
+    transform: translateY(-1px);
+  }
+  .body .main .box_talk .box_input .r .btnSend:active{
+    transform: translateY(0px);
+  }
+  .body .main .box_extra { 
+    width:200px; 
+    height: 100%; 
+    overflow: hidden; 
+    border-left: solid 1px #e5e7eb; 
+    padding: 0.8em;
+    background:#ffffff;
+  }
+  .body .main .box_extra ul { 
+    list-style: none; 
+    padding-left:0;
+  }
+  .body .main .box_extra ul li { 
+    line-height: 2em; 
+    border-bottom: dotted 1px #e5e7eb; 
+    font-size:12px;
+  }
+  .body .main .box_extra ul li a { 
+    cursor: pointer; 
+    color:#333;
+    transition: 0.2s;
+  }
+  .body .main .box_extra ul li a:hover { 
+    color:#1890ff; 
+    padding-left: 0.4em; 
+  }
+
+  /* ========== 重点：缩小聊天气泡，调小字号，更紧凑 ========== */
+  .msg-item{
+    .msg-content{
+      .chat-pop{
+        background: #e6f7ff !important;
+        border-radius: 8px !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+        padding:6px 10px !important;
+        font-size:13px !important;
+        line-height:1.4 !important;
+        &:after {
+          border-color:  transparent #e6f7ff transparent transparent !important;
+        }
+        &:before {
+          border-color: transparent #e6f7ff transparent transparent !important;
+        }
+      }
+    }
+  }
+  .msg-mine{
+    .msg-content{
+      .chat-pop{
+        background: #d1eaff !important;
+        border-radius: 8px !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+        padding:6px 10px !important;
+        font-size:13px !important;
+        line-height:1.4 !important;
+        &:after {
+          border-color:  transparent transparent transparent #d1eaff !important;
+        }
+        &:before {
+          border-color: transparent transparent transparent #d1eaff !important;
+        }
+      }
+    }
+  }
+
+  @media screen and (min-width: 900px) { 
+    .body { 
+      width: 820px; 
+      height:620px; 
+      border-radius: 12px; 
+      overflow: hidden; 
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); 
+    } 
+  }
+  @media screen and (max-width: 620px) { 
+    .box_extra { display: none; } 
+  }
+</style>
+<div class="box-g">
+  <div class="body">
+    <div class="top">
+      <div class="left">
+        <div class="head">ETC</div>
+      </div>
+      <div class="left2">
+        <b><span id="eg_title">标题</span></b>
+        <div>
+          <span id="eg_subtitle">副标题</span>
+        </div>
+      </div>
+      <span class="right">
+        <span id="eg_linkback"></span>
+        <a href="https://k8k7k6.web.app/tousmf.html" target="_blank" rel="noopener noreferrer" class="complaint-btn">我要投诉</a>
+      </span>
+    </div>
+    <div class="main">
+      <div class="box_talk">
+        <div class="box_messages">
+          <div id="eg_msglist" style="height: 100%;"></div>
+          <span class="typing">
+            <div id="eg_typing"></div>
+          </span>
+        </div>
+        <div class="robots">
+          <div id="eg_robots"></div>
+        </div>
+        <div class="quick-wrap">
+          <span class="quick-btn" style="font-weight:bold;" onclick="_egSend('人工客服')">联系人工客服</span>
+          <a class="quick-btn" href="https://k8k7k6.web.app/fwdnj.html" target="_blank" rel="noopener noreferrer" style="font-weight:bold;">ETC服务中心</a>
+          <span class="quick-btn" onclick="_egSend('ETC问题咨询')">ETC问题咨询</span>
+          <a class="quick-btn" href="https://k8k7k6.web.app/tousmf.html" target="_blank" rel="noopener noreferrer">我要投诉</a>
+        </div>
+        <div class="box_input">
+          <div class="l">
+            <div id="eg_input"></div>
+          </div>
+          <div class="r">
+            <a onclick="_egSend()" class="btnSend" title="Alt+S/Enter">发送</a>
+          </div>
+        </div>
+      </div>
+      <div class="box_extra">
+        <ul>
+          <li>ETC • 网上营业厅</li>
+          <li>便捷、可靠、省时、省心、省力</li>
+        </ul>
+        <div style="margin-top: 2em;"></div>
+        <h4 style="font-weight: bold; font-size: 14px; border-bottom: solid 3px #888; line-height: 2.5em;">常见问题</h4>
+        <ul>
+          <li><a onclick="_egSend(this.innerHTML)">在线人工客服</a></li>
+          <li><a onclick="_egSend(this.innerHTML)">ETC 设备注销</a></li>
+          <li><a onclick="_egSend(this.innerHTML)">ETC 更换设备</a></li>
+          <li><a onclick="_egSend(this.innerHTML)">ETC 设备黑名单</a></li>
+          <li><a onclick="_egSend(this.innerHTML)">其他ETC问题</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
